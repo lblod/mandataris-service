@@ -182,6 +182,7 @@ validateUrlRouter.get('/', async (req: Request, res: Response) => {
     const response = await fetch(url, {
       redirect: follow === 'true' ? 'follow' : 'manual',
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      headers: { 'User-Agent': '@lblod/mandataris-service:url-validator' },
     });
     await response.body?.cancel();
     res.send({
